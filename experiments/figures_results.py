@@ -7,6 +7,7 @@ WHICH=set(map(int,sys.argv[2:]));FD=pickle.load(open(H+'/scores/figure_data.pkl'
 COL={'DTRA':RED,'DTRA-L':MAG,'Supervised':SKY,'TS + CNN':ORA,'CNN–BiLSTM':BLU,'Known band':GRY,'Selected band':GRN,'25–200 Hz':OLI,'All bands':BRO,'Autocorr.':GOL,'Cyclic':TEA,'Template s.':PUR,'NMF':'#E07B54','NMF + HMM':'#8C8C8C','Filter sel.':'#008FB3','Cyclic val.':'#D4669F'}
 NAME={'Label-trained network':'Supervised','TS+CNN':'TS + CNN','CNN-BiLSTM':'CNN–BiLSTM','Folding, told the band':'Known band','Folding, band chosen per recording':'Selected band','Folding 25-200 Hz':'25–200 Hz','Folding all bands':'All bands','Autocorrelation':'Autocorr.','Cyclic':'Cyclic','Template subtraction':'Template s.','NMF':'NMF','NMF+HMM':'NMF + HMM','Filter selection (2024)':'Filter sel.','Cyclic with validation (2023)':'Cyclic val.'}
 boot=lambda a,n=5000:np.quantile(a[np.random.default_rng(0).integers(len(a),size=(n,len(a)))].mean(1),[.025,.975],axis=0)
+SHOW=lambda k: k+' (proposed)' if k in('DTRA','DTRA-L') else k
 def three():
     """Error of 15 methods for every person and level in the three main tests."""
     s=mt.get('shiraz_levels');p=mt.get('published_shiraz');S={'DTRA':s['Label-free network (ours)'],**{NAME[k]:s[k] for k in NAME if k in s},'Known band':s['Folding 140-350 Hz'],'Filter sel.':p['Filter selection, 48 bands (2024)'],'Cyclic val.':p['Cyclic with validation (2023)']}
@@ -91,7 +92,7 @@ def fig10():
         if j>i and not any(p<=i and j<=q for p,q in cl): cl.append((i,j))
     for q,(i,j) in enumerate(cl): b.plot([X(R[K[i]])-.5,X(R[K[j]])+.5],[31-1.25*(q%3)]*2,color=RED,lw=2.64,solid_capstyle='butt',zorder=6)
     for q,k in enumerate(K):
-        left=q<h;y=25-3.35*(q if left else N-1-q);x=X(R[k]);c=GRN if k=='DTRA' else '#111111';b.plot([x,x,-3 if left else 103],[33,y,y],color=c,lw=1.58 if k=='DTRA' else 1.3);b.text(-4 if left else 104,y,f'{k}  {R[k]:.1f}' if left else f'{R[k]:.1f}  {k}',ha='right' if left else 'left',va='center',fontsize=10,color=c)
+        left=q<h;y=25-3.35*(q if left else N-1-q);x=X(R[k]);c=GRN if k=='DTRA' else '#111111';b.plot([x,x,-3 if left else 103],[33,y,y],color=c,lw=1.58 if k=='DTRA' else 1.3);b.text(-4 if left else 104,y,f'{SHOW(k)}  {R[k]:.1f}' if left else f'{R[k]:.1f}  {k}',ha='right' if left else 'left',va='center',fontsize=10,color=c)
     print('ranks',{k:round(v,2) for k,v in sorted(R.items(),key=lambda z:z[1])},'CD',cd,'n',n);save(f,'fig10')
 def fig11():
     f,A=plt.subplots(2,1,figsize=(6.85,5.),gridspec_kw=dict(hspace=.82));S=dict(T3[0]);S={'DTRA-L':SH['Consensus (ours)'],**S}
@@ -99,7 +100,7 @@ def fig11():
         K=sorted(T,key=lambda k:T[k].mean());a.axvspan(-.5,.5,color='#BFE6C8',zorder=0)
         for i,k in enumerate(K):
             v=T[k].mean(1);c=COL[k];a.boxplot(v,positions=[i],widths=.64,patch_artist=True,showfliers=False,boxprops=dict(fc=matplotlib.colors.to_rgba(c,.42),ec='#111111',lw=0.79),medianprops=dict(color='#111111',lw=1.58),whiskerprops=dict(lw=0.92),capprops=dict(lw=0.92),zorder=3);j=np.random.default_rng(i).uniform(-.23,.23,len(v));a.plot(i+j,v,'o',ms=3.1,color=c,mec='#111111',mew=0.26,zorder=4);a.plot(i,v.mean(),'D',ms=6,color='white',mec='#111111',mew=1.05,zorder=6)
-        a.set_xticks(range(len(K)),K,rotation=45,ha='right',rotation_mode='anchor');a.set_xlim(-.5,len(K)-.5);[l.set_color(GRN) for l in a.get_xticklabels() if l.get_text().startswith('DTRA')];a.set_title(t,loc='left');a.set_ylabel('MAE (bpm)')
+        a.set_xticks(range(len(K)),[SHOW(k) for k in K],rotation=45,ha='right',rotation_mode='anchor');a.set_xlim(-.5,len(K)-.5);[l.set_color(GRN) for l in a.get_xticklabels() if l.get_text().startswith('DTRA')];a.set_title(t,loc='left');a.set_ylabel('MAE (bpm)')
         a.set_yscale('log');a.set_ylim((.8,60) if not lg else (.12,60));a.set_yticks([1,3,10,30] if not lg else [.3,1,3,10,30],['1','3','10','30'] if not lg else ['0.3','1','3','10','30']);a.minorticks_off();best(a,-.42,44,t='',va='center');print(t,K)
     save(f,'fig11')
 def fig12():
@@ -111,7 +112,7 @@ def fig12():
         M=np.array(M);p=np.arange(len(o))+(t-1)*.27;print(n,dict(zip(o,M.round(1).tolist())))
         a.bar(p,M[:,0],width=.25,color=c,ec='#111111',lw=.6,label=n,zorder=3);a.errorbar(p,M[:,0],yerr=[M[:,0]-M[:,1],M[:,2]-M[:,0]],fmt='none',ecolor='#111111',elinewidth=1.,capsize=1.8,capthick=1.,zorder=4)
         [a.plot(u,m[2]+7,'o',ms=5.5,color='white',mec='#111111',mew=1.2,zorder=6) for u,m in zip(p,M) if m[1]<=0]
-    a.axhline(0,color='#111111',lw=1.,zorder=5);a.set_xticks(range(len(o)),o,rotation=35,ha='right',rotation_mode='anchor');a.tick_params(axis='x',length=0);a.set_xlim(-.55,len(o)-.45);a.set_ylim(-18,112);a.set_yticks([0,25,50,75,100]);a.set_ylabel('Reduction (%)');a.grid(axis='y',color='#D5D9DF',lw=.7,zorder=0);a.set_axisbelow(True);a.legend(loc='lower center',bbox_to_anchor=(.5,1.),ncols=3);save(f,'fig12')
+    a.axhline(0,color='#111111',lw=1.,zorder=5);a.set_xticks(range(len(o)),o,rotation=35,ha='right',rotation_mode='anchor');a.tick_params(axis='x',length=0);a.set_xlim(-.55,len(o)-.45);a.set_ylim(-18,112);a.set_yticks([0,25,50,75,100]);a.set_ylabel('Reduction by DTRA (%)',y=.42);a.grid(axis='y',color='#D5D9DF',lw=.7,zorder=0);a.set_axisbelow(True);a.legend(loc='lower center',bbox_to_anchor=(.5,1.),ncols=3);save(f,'fig12')
 def fig13():
     BL=matplotlib.colors.LinearSegmentedColormap.from_list('b',['#FFFFFF','#DCEAF7','#9CC7E6']);W=pd.read_csv(H+'/scores/shiraz_windows.csv.gz');X=pd.read_csv(H+'/scores/exact_heartbeat_windows.csv.gz',dtype={'level':str});X=X[X.test==3]
     f,A=plt.subplots(2,4,figsize=(6.85,4.2),gridspec_kw=dict(wspace=.12,hspace=.62))
