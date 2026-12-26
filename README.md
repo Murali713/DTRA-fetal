@@ -81,6 +81,8 @@ output of these scripts on recordings of the study and are identical.
 | Filter selection and cyclic frequency of Bhaskaran and Arora, CNN-BiLSTM of Moya-Albor et al. | own implementation from the article |
 | Autocorrelation, template subtraction, NMF, NMF + HMM, folding, TS + CNN, supervised variant | own implementation |
 
+The published methods with own implementation were implemented for this work because no public code was found for them.
+
 The public benchmark (github.com/mulkr/standard-fpcg-evaluation, commit 57b8f7c, GPL-3.0) is not part of this repository.
 
 ## Data
