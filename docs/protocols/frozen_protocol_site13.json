@@ -1,0 +1,19 @@
+{
+ "written": "2026-12-26T02:52:16",
+ "site": "PhysioNet Fetal PCG Database; 22 of 26 women (4 files incomplete on this machine)",
+ "known_before": "only label-free band gains and folded rates of 90 s pieces; no method scored",
+ "recorder": "333 Hz, so sound is limited to 150 Hz over a faint white floor for every method; bands above 140 Hz are not eligible for the teacher",
+ "teacher": "design 12 unchanged: bands with gain >= half of the best",
+ "reference": "same rule as Bangalore: folding 25-90 Hz on clean sound (sc2 sig3 pw.3), 10 s segments with peak >= .5, best 90 s piece per woman (largest mean of min(peak,2) over its 9 segments), at least 5 kept segments",
+ "mixing": "locked Shiraz women as maternal donors, original and +5/0/-5/-10 dB in 25-200 Hz",
+ "training": "one label-free network for all four hospitals, equal band weights, 1000 steps, 5 seeds x 5 folds, held-out women of all sites together; decoder unchanged",
+ "comparisons": "design 12 networks (never heard this site), label-trained network, CNN-BiLSTM, TS+CNN, folding in fixed bands, cyclic, autocorrelation, template subtraction, NMF, always 139; Wilcoxon over women with Holm correction, bootstrap over women",
+ "scored": "once, with all five seeds",
+ "caveat": "the reference is a folding estimate on clean sound, not CTG; it favours folding methods",
+ "added_before_scoring": {
+  "at": "2026-12-26T03:10:42",
+  "rival": "folding with the band chosen for each recording by itself: the one of ten bands with the highest mean evidence along its best rate path (our own simple version of per-recording filter choice, not the code of Bhaskaran and Arora 2024)",
+  "primary": "label-free network adapted to the site; mean absolute error over five noise levels, averaged per woman",
+  "regression_check": "Shiraz (five levels, four microphones) and Bangalore must be reported with the four-hospital network too, whatever they show"
+ }
+}

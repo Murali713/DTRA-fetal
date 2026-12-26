@@ -1,0 +1,11 @@
+method,shiraz,bangalore,naples
+balogh,6.7,12.06,11.53
+cesarelli,11.4,8.2,7.24
+chen,12.52,12.35,11.68
+tang,8.48,21.28,23.26
+zahorian,21.41,24.85,21.53
+muller,18.7,10.79,10.27
+renna seqmax,17.75,10.64,8.34
+renna hsmm,23.76,9.64,10.25
+"Filter selection, 48 bands (2024)",31.29,15.7,20.62
+Cyclic with validation (2023),27.95,17.4,20.24

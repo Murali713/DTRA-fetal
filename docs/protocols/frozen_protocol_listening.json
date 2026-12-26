@@ -1,0 +1,10 @@
+{
+ "written": "2026-12-25T05:38:45 UTC",
+ "method": "ten-band network with equal band weights (attention removed after the ablation), label-free, random-microphone training, 1000 steps, batch 12, 5 seeds, all development women; envelopes averaged; decoder and confidence threshold unchanged (sc 2, sig 3, pw .3; 1.575)",
+ "rivals": "fixed-band folding 25-200, 140-350, 200-450 and all bands with the settings tuned on the unknown-microphone development benchmark; supervised twin: same network, bands and random microphones, all time-aligned labels, 5 seeds",
+ "testA": "25 recordings of the 24 locked Shiraz women, 4 simulated microphones x 3 loudness levels, and the 5-level benchmark. SECOND USE of these women: opened once on 25 Dec for the earlier network; the band finding was also checked on them. Nothing here was tuned on them, but it is not an untouched test.",
+ "primaryA": "mean error at the loudest mother sound (-10 dB) over the 4 microphones; then the mean of all 12 cells",
+ "testB": "Bangalore test women with a file rate: FIRST USE; one file value per woman, recording median against it; original sound only; weak reference (a constant guess is near 5 bpm)",
+ "interval": "bootstrap over women, 5000",
+ "rule": "run once, report whatever it shows"
+}

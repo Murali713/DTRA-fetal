@@ -1,0 +1,12 @@
+{
+ "written": "2026-12-26T12:55:46",
+ "design": "design 16: one-clock rule in the teacher; answer step reads both tracks. Fetal track followed on 90 to 210 bpm with weight 0.1 on N(139,16); if its median evidence is below 0.5 while the maternal track has evidence of at least 1 at a median of 110 bpm or more, that lone rhythm is taken as fetal",
+ "chosen_on": "first ECG test (86 pieces) and Shiraz development women; Bangalore and Naples main tests were looked at as a harm check, so they are no longer blind for this step",
+ "ecg3": "the EPHNOGRAM pieces that no network was scored on (they were in the teacher check); networks hold out the person; original sound plus 2 maternal donors at +5, 0, -5, -10 dB",
+ "ecg_primary": "mean absolute error in 10 s windows with true rate of 110 bpm or more (lower limit of the normal fetal baseline), averaged within person",
+ "ecg_secondary": "all windows; windows below 110",
+ "hospitals": "same women and stretches as the confirmation test, 2 newly drawn donors, new mixing offsets; networks of design 13 (the rule changes no teacher there), new answer step against the earlier one and all rivals",
+ "hospital_primary": "mean over original and four levels per woman, 43 women at Bangalore and Naples; Shiraz 79 women against CTG",
+ "statistics": "paired Wilcoxon over persons with Holm over rivals; bootstrap over persons",
+ "scored": "once; all three ECG tests are reported, the first two were lost"
+}

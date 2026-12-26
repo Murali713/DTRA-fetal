@@ -1,0 +1,11 @@
+{
+ "written": "2026-12-26T10:47:10",
+ "why": "the first ECG test was lost: ours 12.10 against 9.87 bpm for folding told the band; cause: a lone rhythm below about 120 bpm was given to the mother",
+ "change": "one-clock rule in the teacher: if the fetal clock is not proven (gain below 0.05) and the slow clock runs at 100 bpm or more and is itself proven, it is the fetus; nothing else changed",
+ "seen": "ECG error of the improved teacher on its own 118 training pieces; the rule was not tuned after that",
+ "test": "all pieces that the first ECG test did not score and that were not used to build the training set; persons held out by fold as before; 2 new maternal donors at +5, 0, -5, -10 dB plus the original sound",
+ "rivals": "as in the first ECG test",
+ "statistics": "as in the first ECG test",
+ "scored": "once; both ECG tests are reported",
+ "hospitals": "the rule changes no teacher at Shiraz, Bangalore or Naples (no unproven case with slow clock of 95 bpm or more)"
+}

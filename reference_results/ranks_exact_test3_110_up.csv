@@ -1,0 +1,17 @@
+method,rank
+Ours,1.3
+"Folding, told the band",3.2
+"Folding, band chosen per recording",3.9
+Autocorrelation,4.2
+Filter selection (2024),5.8
+NMF+HMM,6.6
+Cyclic,6.8
+Template subtraction,7.4
+Folding 25-200 Hz,7.6
+Folding all bands,9.3
+NMF,11.0
+Cyclic with validation (2023),11.4
+Always 139,12.5
+TS+CNN,14.6
+Label-trained network,14.8
+CNN-BiLSTM,15.6

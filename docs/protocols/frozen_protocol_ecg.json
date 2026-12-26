@@ -1,0 +1,12 @@
+{
+ "written": "2026-12-26T08:46:07",
+ "site": "EPHNOGRAM (PhysioNet), exercise recordings, 11 adults after removing 2 duplicated recordings, 90 s pieces with true rate 98 to 205 bpm; truth: two ECG beat detectors that agree within 2 bpm in each 10 s",
+ "known_before": "band errors, folding error on original sound, and folding plus unadapted network at six levels on 86 pieces with one donor were seen; no adapted network and no other rival was scored",
+ "purpose": "the only test here with exact beat truth; real heart sound in the fetal rate range, real maternal sound added; it is adult chest sound, not fetal sound",
+ "teacher": "design 12 rule unchanged: kept bands 25-140 Hz from label-free gain; the ECG is never used in training",
+ "training": "design 13 data plus this site, same settings, 5 seeds x 5 folds holding out persons",
+ "test": "up to 8 evenly spaced pieces per person; original sound plus 3 maternal donors (locked Shiraz women) at +5, 0, -5, -10 dB; one rate per 10 s; mean absolute error, averaged within person",
+ "rivals": "folding (25-200, all bands, told the band 25-140, band chosen per recording), cyclic, autocorrelation, template subtraction, NMF, NMF+HMM, label-trained network and CNN-BiLSTM from Shiraz, always 139, unadapted network, Bhaskaran and Arora 2024 HAC with 48 filters as described in the article",
+ "statistics": "paired Wilcoxon over persons, Holm; bootstrap over persons; with 11 persons the smallest possible p is 0.001",
+ "scored": "once"
+}

@@ -1,0 +1,13 @@
+{
+ "written": "2026-12-25T01:17:12 UTC",
+ "data": "Mendeley k5z7hf6vbb v1: 8 women, 21 recordings, real maternal contamination, one Doppler value per recording",
+ "prep": "mean of the two channels, resampled 44.1 kHz to 1 kHz (resample_poly 10/441), mean removed; no tuning, no recording dropped for sound quality",
+ "excluded": "B1_P1_S1: Doppler listed as 50 bpm, implausible; sensitivity analysis with 150",
+ "primary": "absolute error of the recording rate (median of the 10 s estimates) against Doppler, averaged over recordings then women",
+ "methods": "final weights (5 seeds) and the settings of frozen_protocol_v2.json, unchanged; student is primary, joint network second",
+ "reference_lines": "always 139 bpm (prior centre)",
+ "interval": "bootstrap over women, 5000",
+ "expectation": "8 women: supports or weakens transfer to real contamination; cannot establish superiority",
+ "confidence": "fold-score height threshold of frozen_protocol_v2",
+ "rule": "run once; report whatever it shows"
+}

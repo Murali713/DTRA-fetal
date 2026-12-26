@@ -1,0 +1,18 @@
+{
+ "written": "2026-12-26T04:52:16",
+ "name": "confirmation test with more data per woman",
+ "why": "several leads were not proven with one stretch and one maternal donor per woman; the same women are used again, so this lowers measurement noise but adds no new women",
+ "networks": "final four-hospital networks (design 13), five seeds, unchanged; no training, no tuning",
+ "bangalore_naples": "all non-overlapping 90 s stretches that pass the old rule (at least 5 of 9 segments with folding peak >= .5), the 4 best per woman; original sound plus 5 maternal donors (locked Shiraz women, never in training, not the donor used before) at +5, 0, -5, -10 dB; reference and all rivals as before; label-trained networks left out because they already lose by far",
+ "shiraz": "all 79 women; original sound plus 5 maternal donors who are other women held out from the same networks (same fold, or the other set-aside women) at the four levels; reference CTG; consensus settings as chosen before; rivals: label-trained version of the network (five seeds) and folding 140-350 Hz. CNN rivals left out: three of their five seeds have no saved weights",
+ "primary": "mean absolute error, averaged over segments, then donors, then five levels, then stretches or recordings, per woman; two-sided paired Wilcoxon over women, Holm over the rivals of that hospital; proven means Holm p < .05 and ours lower",
+ "secondary": "paired sign-flip test of the mean difference (100000 flips); bootstrap interval of the reduction; both hospitals pooled (34 women); the two loudest levels alone",
+ "scored": "once; reported whatever it shows",
+ "mendeley": "not retested: one Doppler value per recording and 8 women cannot give a proof",
+ "replication": {
+  "at": "2026-12-26T06:13:40",
+  "written_after": "the 34-woman result was known",
+  "women": "5 Bangalore women without a file rate (networks retrained without them, net_seed_x) and 3 of the 4 newly completed Naples women (never heard by any network)",
+  "rules": "same stretches, donors, levels, rivals and statistics; reported whatever it shows"
+ }
+}

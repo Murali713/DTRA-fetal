@@ -1,0 +1,34 @@
+{
+ "written": "2026-12-24T20:33:00 UTC",
+ "replaces": "frozen_protocol.json (never used; its reference was one median per recording, not time-aligned)",
+ "primary": "mean absolute error of the 10 s fetal heart rate against the time-aligned CTG 10 s value (k-th value = seconds 10k to 10k+10, lag 0), averaged over segments, then recordings of a woman, 5 loudness conditions, then women",
+ "method": "label-free student: 5 seeds, envelopes averaged, folding + Viterbi, setting (2, 3, 0.3, 0)",
+ "rivals": {
+  "Template subtraction": "(1, 12, 0.05, 0)",
+  "Cyclic": "(3, 12, 2, 0.5)",
+  "Autocorrelation": "(3, 12, 0.5, 0)",
+  "NMF": "(3, 12, 2, 0)",
+  "NMF+HMM": "(1, 3, 2, 0)",
+  "CNN-BiLSTM aligned labels, 3 seeds": "0.25",
+  "TS+CNN, aligned labels": "(30, 3, 6, 0)",
+  "TCN aligned labels, 3 seeds": "0"
+ },
+ "rival_training": "CNN-BiLSTM and TCN: 5 seeds, time-aligned CTG labels of all development women; same mixtures",
+ "success": "student below every published-type rival, with 95% bootstrap interval (women, 5000) above zero",
+ "secondary": "student against its own fully supervised twin (same network, all CTG labels): report difference and interval; expected a tie, not a win. joint network reported as a variant.",
+ "confidence": "fold-score height; threshold 1.575 (keeps 80% on development)",
+ "designs_tried_on_development": 9,
+ "rule": "opened once; no redesign afterwards on these women",
+ "code": {
+  "fhrlib.py": "d66298274c32e012",
+  "wtc.py": "fffd7c44ecb1c24a",
+  "wtc2.py": "beb2e29a9ba778f6",
+  "v2.py": "4478036d5866be7b",
+  "teach.py": "c2bec69d847e9d68",
+  "student.py": "46885f96dcbb728d",
+  "superseg.py": "23a12fc0efca7284",
+  "joint.py": "cdce46a0a00c14c0",
+  "cnn.py": "18e14cf39c2228a2",
+  "comp.py": "736abae8095bf16d"
+ }
+}

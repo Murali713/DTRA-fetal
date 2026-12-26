@@ -1,0 +1,23 @@
+{
+ "written": "2026-12-25T07:19:48 UTC",
+ "reference": "simple folding 25-90 Hz on clean sound (sc2 sig3 pw.3), segments with peak >= .5, best 90 s stretch, >=5 segments",
+ "mixing": "maternal recordings of Shiraz development women, donor and offset by crc32 seed, 5/0/-5/-10 dB in 25-200 Hz and original",
+ "methods": "all final weights and settings unchanged",
+ "note": "reference comes from a rival family (folding), so it favours that family, not ours",
+ "women": [
+  "b15",
+  "b17",
+  "b18",
+  "b19",
+  "b23",
+  "b24",
+  "b26",
+  "b31",
+  "b35",
+  "b42",
+  "b48",
+  "b49",
+  "b56",
+  "b57"
+ ]
+}

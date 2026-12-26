@@ -1,0 +1,17 @@
+{
+ "written": "2026-12-25T15:40:43",
+ "design": 12,
+ "idea": "self-tuning teacher: per site, keep bands whose label-free gain (cross-validated prediction of unseen sound by a steady rhythm on a smooth rate path) is at least half of the best band; train one label-free network on unlabelled sound of all three sites",
+ "bands": {
+  "Shiraz": "140-450",
+  "Bangalore": "25-60",
+  "Mendeley": "250-450"
+ },
+ "training": "equal band weights, 1000 steps, 5 seeds x 5 folds, women of all sites held out together; 5 full networks for the 24 locked Shiraz women",
+ "known_before": "the Mendeley Doppler values and the 200-450 Hz location had been seen in earlier designs, so Mendeley is exploratory; its new predictions are not scored until the decoder is fixed on Shiraz development women and Bangalore",
+ "mendeley_score": "absolute error of the recording rate (median of 10 s estimates) against Doppler, averaged over recordings then women; B1_P1_S1 excluded; rivals also in the 200-450 Hz band; baselines: always 139, always the label-free site mean",
+ "decoder": "beat decoder unchanged (sc 1, sigma 1.5, prior weight .1). Recording-level silence test: mean evidence along the rate path must exceed the 95% quantile of the same value on scrambled recordings (0.24 s blocks in random order, all sites pooled, five seeds averaged). A recording that fails is answered with the site mean: mean rate of windows with evidence >= 1.575 (threshold fixed in protocol v2) of OTHER women of that site on original sound, plus 10 pseudo-windows at 139 bpm.",
+ "decoder_fixed": "2026-12-25T16:55:22",
+ "tried_on_development_and_dropped": "window-level leaning on the site mean, thresholds 0.02 to 2.0: raised the Shiraz and Bangalore error",
+ "mendeley": "scored once with all five seeds; report overall, heard-only, and the baselines always 139 and always site mean; rivals in 25-200 Hz and in 200-450 Hz"
+}
