@@ -103,15 +103,15 @@ def fig11():
         a.set_yscale('log');a.set_ylim((.8,60) if not lg else (.12,60));a.set_yticks([1,3,10,30] if not lg else [.3,1,3,10,30],['1','3','10','30'] if not lg else ['0.3','1','3','10','30']);a.minorticks_off();best(a,-.42,44,t='',va='center');print(t,K)
     save(f,'fig11')
 def fig12():
-    f,A=plt.subplots(1,3,figsize=(6.85,4.1),gridspec_kw=dict(wspace=.1));o=None
-    for a,T,t,c in zip(A,T3,('(a) Shiraz','(b) Bang., Naples','(c) Exercise'),(BLU,RED,GRN)):
-        o=o or sorted([k for k in T if k!='DTRA'],key=lambda k:np.mean([1-Q['DTRA'].mean()/Q[k].mean() for Q in T3]));x=T['DTRA'].mean(1);ix=np.random.default_rng(0).integers(len(x),size=(5000,len(x)))
-        for i,k in enumerate(o):
-            y=T[k].mean(1);m=100*(1-x.mean()/y.mean());lo,hi=np.quantile(100*(1-x[ix].mean(1)/y[ix].mean(1)),[.025,.975])
-            if i%2: a.axhspan(i-.5,i+.5,color='#EEF0F3',zorder=0)
-            a.plot([lo,hi],[i,i],color=c,lw=1.72,zorder=3);a.plot(m,i,'D',ms=7,color=c if lo>0 else 'white',mec=c if lo<=0 else '#111111',mew=1.2 if lo<=0 else 1,zorder=4)
-        a.axvline(0,color='#111111',lw=1.06,ls='--');a.set_yticks(range(len(o)),o if a is A[0] else []);a.set_ylim(-.5,len(o)-.5);a.set_title(t,loc='left');a.set_xlabel('Reduction (%)');a.set_xlim(-14 if a is not A[1] else -5,100)
-    save(f,'fig12')
+    """Grouped bars: reduction of the error by DTRA for each compared method and test, 95% bootstrap interval over persons."""
+    f,a=plt.subplots(figsize=(6.85,2.15));o=sorted([k for k in T3[0] if k!='DTRA'],key=lambda k:np.mean([1-Q['DTRA'].mean()/Q[k].mean() for Q in T3]))
+    for t,(T,n,c) in enumerate(zip(T3,('Shiraz','Bangalore and Naples','Exercise'),('#4F81C7','#D9534A','#4FA96B'))):
+        x=T['DTRA'].mean(1);ix=np.random.default_rng(0).integers(len(x),size=(5000,len(x)));M=[]
+        for k in o: y=T[k].mean(1);M.append((100*(1-x.mean()/y.mean()),*np.quantile(100*(1-x[ix].mean(1)/y[ix].mean(1)),[.025,.975])))
+        M=np.array(M);p=np.arange(len(o))+(t-1)*.27;print(n,dict(zip(o,M.round(1).tolist())))
+        a.bar(p,M[:,0],width=.25,color=c,ec='#111111',lw=.6,label=n,zorder=3);a.errorbar(p,M[:,0],yerr=[M[:,0]-M[:,1],M[:,2]-M[:,0]],fmt='none',ecolor='#111111',elinewidth=1.,capsize=1.8,capthick=1.,zorder=4)
+        [a.plot(u,m[2]+7,'o',ms=5.5,color='white',mec='#111111',mew=1.2,zorder=6) for u,m in zip(p,M) if m[1]<=0]
+    a.axhline(0,color='#111111',lw=1.,zorder=5);a.set_xticks(range(len(o)),o,rotation=35,ha='right',rotation_mode='anchor');a.tick_params(axis='x',length=0);a.set_xlim(-.55,len(o)-.45);a.set_ylim(-18,112);a.set_yticks([0,25,50,75,100]);a.set_ylabel('Reduction (%)');a.grid(axis='y',color='#D5D9DF',lw=.7,zorder=0);a.set_axisbelow(True);a.legend(loc='lower center',bbox_to_anchor=(.5,1.),ncols=3);save(f,'fig12')
 def fig13():
     BL=matplotlib.colors.LinearSegmentedColormap.from_list('b',['#FFFFFF','#DCEAF7','#9CC7E6']);W=pd.read_csv(H+'/scores/shiraz_windows.csv.gz');X=pd.read_csv(H+'/scores/exact_heartbeat_windows.csv.gz',dtype={'level':str});X=X[X.test==3]
     f,A=plt.subplots(2,4,figsize=(6.85,4.2),gridspec_kw=dict(wspace=.12,hspace=.62))
