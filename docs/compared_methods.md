@@ -57,14 +57,13 @@ change the result of the comparison.
 |---|---|---|---|---|
 | CNN-BiLSTM | O | `cnn.py`, `superseg.py: trainc` | 13 cepstral coefficients (20-400 Hz, 20 filters, step 20 ms), three convolutions (32, 64, 64 channels, length 7), bidirectional LSTM with 64 units, dropout 0.3 | 150 epochs, batch 32, AdamW, one-cycle rate up to 0.003, weight decay 0.01, smooth absolute error |
 | TS + CNN | O | `evaluate.py: ts_cnn` | template subtraction with a path near the CNN-BiLSTM rate (standard deviation 3 bpm), weight 1/30 relative to the score, step 6 bpm | - |
-| Supervised variant | O | `listen.py: trainL` with `ctg` | network of DTRA with one rate per 10 s | 1000 steps, batch 12, crops of 20 s, AdamW, one-cycle rate up to 0.002, weight decay 0.02, smooth absolute error |
+| Supervised variant | O | `review_nets.py`, name `supervised` | network of DTRA with one rate per 10 s | 1000 steps, batch 12, crops of 20 s, AdamW, one-cycle rate up to 0.002, weight decay 0.02, smooth absolute error |
 
 * Labels: CTG value of every 10 s of the development women. Mixtures with maternal sound and stretched time as for DTRA.
 * Five seeds are averaged. The CNN-BiLSTM rate is smoothed with a = 0.25.
-* The networks of the supervised variant in the cross-validation at Shiraz use learned band weights. The networks for the set-aside
-  women and for the other hospitals use the mean over the bands, as DTRA does.
-* Weights: `weights/label_trained/segcnn_<seed>.pt` (CNN-BiLSTM) and `twin_<seed>.pt` (supervised variant), trained on all
-  development women.
+* The supervised variant uses the mean over the bands, the blocked bands and the band gate, as DTRA does.
+* Weights: `weights/label_trained/segcnn_<seed>.pt` (CNN-BiLSTM, trained on all development women) and
+  `weights/label_trained/supervised/net_<seed>_<fold>.pt` (supervised variant; fold 9 has no held-out persons).
 
 ## Methods with public code
 
@@ -80,3 +79,19 @@ the first lines of each script.
 ## Proposed method
 
 The settings of DTRA and DTRA-L are listed in Table 3 of the article and are contained in `dtra/`.
+
+The supervised variant receives the same mixtures, blocked bands and band gate as DTRA.
+
+## Adaptation methods (Section 6)
+
+Script `review_nets.py`, scoring `review_uda.py`. Body of the network, recordings, mixtures, folds, seed and number of steps are
+those of DTRA. The output is one rate per 10 s.
+
+| Method | Name | Settings |
+|---|---|---|
+| Rate targets | `rate targets` | rates of the two-clock teacher as targets for all recordings |
+| Self-training | `self-training` | mean of five label-trained networks as target where their standard deviation is below 5 bpm; cardiotocography for Shiraz |
+| CORAL | `coral_<weight>` | squared distance of the covariance matrices of the last layer / (4 x 64), weight 0.1, 1 or 10 with a ramp |
+| DANN | `dann_<weight>` | hospital classifier (64-64-1) on the mean feature, gradient reversal, weight 0.1, 1 or 10 with a ramp |
+
+The three weights were compared on one fold of the test recordings. The best weight was trained on all folds.

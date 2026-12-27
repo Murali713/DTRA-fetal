@@ -1,0 +1,69 @@
+test,method,persons,mean,change %,full method better in,p
+adaptation_same,"DTRA, one seed",43,0.57,0.0,0,
+adaptation_same,"coral_1, gate",43,14.98,2511.0,42,4.547473508864641e-13
+adaptation_same,"coral_1, no gate",43,18.97,3206.0,43,2.2737367544323206e-13
+adaptation_same,"dann_1, gate",43,15.13,2537.0,43,2.2737367544323206e-13
+adaptation_same,"dann_1, no gate",43,23.81,4050.0,43,2.2737367544323206e-13
+adaptation_same,"dann_10, gate",43,10.18,1674.0,42,2.5011104298755527e-11
+adaptation_same,"dann_10, no gate",43,10.68,1762.0,42,1.5916157281026244e-12
+adaptation_same,"rate targets, gate",43,7.15,1146.0,41,1.1368683772161603e-12
+adaptation_same,"rate targets, no gate",43,15.53,2606.0,42,4.547473508864641e-13
+adaptation_same,"self-training, gate",43,15.2,2549.0,43,2.2737367544323206e-13
+adaptation_same,"self-training, no gate",43,18.45,3115.0,42,4.547473508864641e-13
+adaptation_same,"supervised, gate",43,18.58,3138.0,43,2.2737367544323206e-13
+adaptation_same,"supervised, no gate",43,17.94,3027.0,43,2.2737367544323206e-13
+adaptation_unseen,"DTRA, one seed",43,0.87,0.0,0,
+adaptation_unseen,"coral_1, gate",43,17.72,1940.0,43,2.2737367544323206e-13
+adaptation_unseen,"coral_1, no gate",43,15.64,1701.0,43,2.2737367544323206e-13
+adaptation_unseen,"dann_1, gate",43,16.21,1766.0,43,2.2737367544323206e-13
+adaptation_unseen,"dann_1, no gate",43,13.91,1501.0,43,2.2737367544323206e-13
+adaptation_unseen,"dann_10, gate",43,10.18,1072.0,42,1.1368683772161603e-12
+adaptation_unseen,"dann_10, no gate",43,10.66,1128.0,42,1.1368683772161603e-12
+adaptation_unseen,"rate targets, gate",43,9.97,1048.0,43,2.2737367544323206e-13
+adaptation_unseen,"rate targets, no gate",43,20.59,2270.0,43,2.2737367544323206e-13
+adaptation_unseen,"self-training, gate",43,16.94,1850.0,43,2.2737367544323206e-13
+adaptation_unseen,"self-training, no gate",43,24.95,2773.0,43,2.2737367544323206e-13
+adaptation_unseen,"supervised, gate",43,22.7,2513.0,43,2.2737367544323206e-13
+adaptation_unseen,"supervised, no gate",43,17.18,1878.0,43,2.2737367544323206e-13
+ablation_same,"DTRA, one seed",43,0.86,0.0,0,
+ablation_same,fetal track only,43,0.66,-24.0,25,0.3075615133012525
+ablation_same,no band selection,43,0.78,-9.0,33,0.00030939153411216146
+ablation_same,no blocked bands,43,2.22,159.0,31,0.00032321662432735493
+ablation_same,no gate in use,43,2.56,198.0,40,1.4952095170883695e-06
+ablation_same,no maternal mixing,43,13.77,1505.0,42,1.6479364449501875e-08
+ablation_same,no random filter,43,0.68,-21.0,16,0.690031306157942
+ablation_same,one clock teacher,43,0.83,-4.0,16,0.1356989228350825
+ablation_unseen,"DTRA, one seed",43,0.78,0.0,0,
+ablation_unseen,fetal track only,43,1.48,89.0,30,0.00047885433859040617
+ablation_unseen,no band selection,43,4.17,431.0,38,8.10973581025167e-07
+ablation_unseen,no blocked bands,43,2.42,208.0,35,2.3563698693849704e-06
+ablation_unseen,no gate in use,43,5.23,567.0,41,1.4551915228366852e-10
+ablation_unseen,no maternal mixing,43,13.19,1580.0,43,2.2737367544323206e-13
+ablation_unseen,no random filter,43,1.03,32.0,25,0.030460599218400365
+ablation_unseen,one clock teacher,43,0.53,-32.0,15,0.07167858240891506
+ablation_shiraz_levels,"DTRA, one seed",55,3.56,0.0,0,
+ablation_shiraz_levels,fetal track only,55,3.93,10.0,23,0.7476195246445656
+ablation_shiraz_levels,no band selection,55,3.56,-0.0,18,0.15272741029104892
+ablation_shiraz_levels,no blocked bands,55,3.81,7.0,29,0.10590949893780713
+ablation_shiraz_levels,no gate in use,55,3.5,-2.0,20,0.5308960401295539
+ablation_shiraz_levels,no maternal mixing,55,4.33,22.0,29,0.041092379503043175
+ablation_shiraz_levels,no random filter,55,3.5,-2.0,16,0.7060633143167403
+ablation_shiraz_levels,one clock teacher,55,3.55,-0.0,17,0.4007339853375417
+ablation_microphones,"DTRA, one seed",55,3.57,0.0,0,
+ablation_microphones,fetal track only,55,3.64,2.0,20,0.8420406432000027
+ablation_microphones,no band selection,55,3.87,8.0,22,0.5237964228909056
+ablation_microphones,no blocked bands,55,3.83,7.0,30,0.01852311136512975
+ablation_microphones,no gate in use,55,3.7,3.0,26,0.03877429306491566
+ablation_microphones,no maternal mixing,55,3.89,9.0,25,0.35073305882734196
+ablation_microphones,no random filter,55,3.54,-1.0,22,0.5772564502254354
+ablation_microphones,one clock teacher,55,3.45,-3.0,20,0.21572659785092674
+persons_same,"DTRA, one seed",43,0.86,0.0,0,
+persons_same,persons_0,43,4.91,473.0,42,4.547473508864641e-13
+persons_same,persons_10,43,0.99,15.0,30,0.0006613925219127865
+persons_same,persons_5,43,1.05,22.0,35,5.92518703746903e-06
+persons_same,persons_99,43,0.86,0.0,0,
+persons_unseen,"DTRA, one seed",43,0.78,0.0,0,
+persons_unseen,persons_0,43,2.24,186.0,39,3.0592882467317395e-06
+persons_unseen,persons_10,43,1.04,32.0,26,0.005011959236394973
+persons_unseen,persons_5,43,0.87,11.0,32,0.0021792350875499637
+persons_unseen,persons_99,43,0.78,0.0,0,

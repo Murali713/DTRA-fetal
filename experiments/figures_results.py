@@ -92,16 +92,16 @@ def fig10():
         if j>i and not any(p<=i and j<=q for p,q in cl): cl.append((i,j))
     for q,(i,j) in enumerate(cl): b.plot([X(R[K[i]])-.5,X(R[K[j]])+.5],[31-1.25*(q%3)]*2,color=RED,lw=2.64,solid_capstyle='butt',zorder=6)
     for q,k in enumerate(K):
-        left=q<h;y=25-3.35*(q if left else N-1-q);x=X(R[k]);c=GRN if k=='DTRA' else '#111111';b.plot([x,x,-3 if left else 103],[33,y,y],color=c,lw=1.58 if k=='DTRA' else 1.3);b.text(-4 if left else 104,y,f'{SHOW(k)}  {R[k]:.1f}' if left else f'{R[k]:.1f}  {k}',ha='right' if left else 'left',va='center',fontsize=10,color=c)
+        left=q<h;y=25-3.35*(q if left else N-1-q);x=X(R[k]);c=GRN if k=='DTRA' else '#111111';b.plot([x,x,-3 if left else 103],[33,y,y],color=c,lw=1.58 if k=='DTRA' else .85);b.text(-4 if left else 104,y,f'{SHOW(k)}  {R[k]:.1f}' if left else f'{R[k]:.1f}  {k}',ha='right' if left else 'left',va='center',fontsize=10,color=c)
     print('ranks',{k:round(v,2) for k,v in sorted(R.items(),key=lambda z:z[1])},'CD',cd,'n',n);save(f,'fig10')
 def fig11():
     f,A=plt.subplots(2,1,figsize=(6.85,5.),gridspec_kw=dict(hspace=.82));S=dict(T3[0]);S={'DTRA-L':SH['Consensus (ours)'],**S}
     for a,(T,t,lg,own) in zip(A,((S,'(a) Shiraz, 79 women',False,'DTRA-L'),(T3[1],'(b) Bangalore and Naples, 43 women',True,'DTRA'))):
-        K=sorted(T,key=lambda k:T[k].mean());a.axvspan(-.5,.5,color='#BFE6C8',zorder=0)
+        K=sorted(T,key=lambda k:T[k].mean());a.axvspan(-.5,.5+sum('DTRA' in k for k in K[:2])-1,color='#BFE6C8',zorder=0)
         for i,k in enumerate(K):
             v=T[k].mean(1);c=COL[k];a.boxplot(v,positions=[i],widths=.64,patch_artist=True,showfliers=False,boxprops=dict(fc=matplotlib.colors.to_rgba(c,.42),ec='#111111',lw=0.79),medianprops=dict(color='#111111',lw=1.58),whiskerprops=dict(lw=0.92),capprops=dict(lw=0.92),zorder=3);j=np.random.default_rng(i).uniform(-.23,.23,len(v));a.plot(i+j,v,'o',ms=3.1,color=c,mec='#111111',mew=0.26,zorder=4);a.plot(i,v.mean(),'D',ms=6,color='white',mec='#111111',mew=1.05,zorder=6)
         a.set_xticks(range(len(K)),[SHOW(k) for k in K],rotation=45,ha='right',rotation_mode='anchor');a.set_xlim(-.5,len(K)-.5);[l.set_color(GRN) for l in a.get_xticklabels() if l.get_text().startswith('DTRA')];a.set_title(t,loc='left');a.set_ylabel('MAE (bpm)')
-        a.set_yscale('log');a.set_ylim((.8,60) if not lg else (.12,60));a.set_yticks([1,3,10,30] if not lg else [.3,1,3,10,30],['1','3','10','30'] if not lg else ['0.3','1','3','10','30']);a.minorticks_off();best(a,-.42,44,t='',va='center');print(t,K)
+        a.set_yscale('log');a.set_ylim((.7,60) if not lg else (.05,60));a.set_yticks([1,3,10,30] if not lg else [.1,.3,1,3,10,30],['1','3','10','30'] if not lg else ['0.1','0.3','1','3','10','30']);a.minorticks_off();best(a,-.42,44,t='',va='center');print(t,K)
     save(f,'fig11')
 def fig12():
     """Grouped bars: reduction of the error by DTRA for each compared method and test, 95% bootstrap interval over persons."""
@@ -135,24 +135,51 @@ def fig15():
     T=FD['tracks'];f,(a,b,c)=plt.subplots(1,3,figsize=(6.85,3.),gridspec_kw=dict(wspace=.45));print(T.to_string());lb=['95','110','120','140','160'];v=T.to_numpy(float)
     for j,(co,mk,n,ls) in enumerate(((RED,'o','fetal','-'),(PUR,'s','maternal','--'))): m=v[:,3+j];lo,hi=v[:,5+2*j],v[:,6+2*j];a.errorbar(np.arange(5)+(j-.5)*.1,m,yerr=[np.maximum(m-lo,0),np.maximum(hi-m,0)],color=co,marker=mk,ms=6,lw=1.5,ls=ls,capsize=3,elinewidth=1.2,label=n)
     a.set_ylim(0,108);a.set_ylabel('Correct windows (%)');a.set_xticks(range(5),lb);a.set_xlabel('True rate from (bpm)');a.set_title('(a) Tracks',loc='left');a.legend(loc='lower right')
-    E=mt.exact(3,110);ST=(('Folding, told the band','folding, known band',GRY,'D',':'),('Filter selection (2024)','filter selection','#008FB3','X','-.'),('Ours, not adapted','without adaptation',GOL,'v','--'),('Ours, earlier answer step','without owner decision',BLU,'s','--'),('Ours','proposed (DTRA)',RED,'o','-'))
+    E=mt.exact(3,110);ST=(('Folding, told the band','folding, known band',GRY,'D',':'),('Filter selection (2024)','filter selection','#008FB3','X','-.'),('Ours, not adapted','band gate only',GOL,'v','--'),('Ours, earlier answer step','without owner decision',BLU,'s','--'),('Ours','proposed (DTRA)',RED,'o','-'))
     for m,n,co,mk,ls in ST: b.plot(range(5),E[m].mean(0),color=co,marker=mk,ls=ls,ms=5.5,lw=1.7 if m=='Ours' else 1.4,label=n,zorder=5 if m=='Ours' else 3)
     b.set_xticks(range(5),XL);b.set_ylim(0,31);b.set_xlabel('Level (dB)');b.set_ylabel('MAE (bpm)');b.set_title('(b) ≥110 bpm',loc='left')
-    W=pd.read_csv(H+'/scores/exact_heartbeat_windows.csv.gz',dtype={'level':str});W=W[W.test==3];q=pd.cut(W.true_rate,[95,110,120,140,160,180],right=False)
-    for m,n,co,mk,ls in ST: g=(W[m]-W.true_rate).abs().groupby([q,W.person],observed=True).mean().groupby(level=0,observed=True).mean();c.plot(range(5),g,color=co,marker=mk,ls=ls,ms=5.5,lw=1.7 if m=='Ours' else 1.4,zorder=5 if m=='Ours' else 3)
+    R=[mt.exact(3,lo,hi) for lo,hi in ((95,110),(110,120),(120,140),(140,160),(160,180))]
+    for m,n,co,mk,ls in ST: g=[np.nanmean(e[m]) for e in R];c.plot(range(5),g,color=co,marker=mk,ls=ls,ms=5.5,lw=1.7 if m=='Ours' else 1.4,zorder=5 if m=='Ours' else 3)
     c.axvline(.5,color='#111111',lw=1.06,ls=':');c.set_xticks(range(5),lb);c.set_ylim(0,36);c.set_xlabel('True rate from (bpm)');c.set_ylabel('MAE (bpm)');c.set_title('(c) By true rate',loc='left');h,l=b.get_legend_handles_labels();f.legend(h[::-1],l[::-1],loc='lower center',bbox_to_anchor=(.5,.96),ncols=3);save(f,'fig15')
 def fig16():
-    d=pd.read_csv(H+'/scores/ablation_five_seeds.csv');g=lambda n,q:d[(d.network==n)&(d.seeds=='5 seeds')][q].iloc[0];E=mt.exact(3,110);x=E['Ours'].mean();R=[('no maternal sound, levels',100*(g('clean','five levels')/g('listen','five levels')-1)),('no maternal sound, microphones',100*(g('clean','four mics')/g('listen','four mics')-1)),('no adaptation, exercise',100*(E['Ours, not adapted'].mean()/x-1)),('no blocked bands, microphones',100*(g('noaug','four mics')/g('listen','four mics')-1)),('no owner decision, exercise',100*(E['Ours, earlier answer step'].mean()/x-1)),('no blocked bands, levels',100*(g('noaug','five levels')/g('listen','five levels')-1)),('attention added, levels',100*(g('noatt','five levels')/g('listen','five levels')-1))]
-    f=plt.figure(figsize=(6.85,4.4));G=GridSpec(2,3,figure=f,hspace=.52,wspace=.2,height_ratios=(1.15,1));a=f.add_subplot(G[0,:]);p=a.get_position();a.set_position([p.x0+.25,p.y0,p.width-.25,p.height]);R[-1]=('no attention, levels',R[-1][1])
-    for i,(n,v) in enumerate(R[::-1]): a.barh(i,v,color=RED if v>100 else ORA if v>20 else BLU,ec='#111111',lw=0.79,height=.74);a.text(v+5,i,f'+{v:.0f}%',va='center',fontsize=10)
-    a.set_yticks(range(len(R)),[n for n,_ in R[::-1]]);a.set_xlim(0,450);a.set_xlabel('Increase of the error (%)');a.set_title('(a) Removed component',loc='left');print(R)
+    """Removed components of the final method (one seed) and sensitivity of module M4."""
+    N=pd.read_csv(H+'/scores/network_comparison.csv');v=lambda t,m:N[(N.test==t)&(N.method==m)].mae.mean();K=[('no maternal mixing','no maternal mixing'),('fixed band, no gate','no band selection'),('gate not used','no gate in use'),('no blocked bands','no blocked bands'),('no random filter','no random filter'),('one clock','one clock teacher'),('fetal track only','fetal track only'),('DTRA','DTRA, one seed')]
+    f=plt.figure(figsize=(6.85,4.6));G=GridSpec(2,3,figure=f,hspace=.62,wspace=.2,height_ratios=(1.1,1));a=f.add_subplot(G[0,:]);x=np.arange(len(K))
+    for i in range(1,len(K),2): a.axvspan(i-.5,i+.5,color='#EEF1F5',zorder=0)
+    for j,(t,n,c,mk) in enumerate((('ablation_same','same recorder','#1F4E9E','s'),('ablation_unseen','unseen recorder',RED,'o'),('ablation_shiraz_levels','Shiraz',GRN,'^'),('ablation_microphones','microphones','#B8860B','D'))): h=[v(t,k) for _,k in K];a.plot(x+(j-1.5)*.2,h,ls='none',marker=mk,ms=7.5,color=c,mec='#111111',mew=.8,label=n,zorder=3);print(t,np.round(h,2))
+    a.set_yscale('log');a.set_ylim(.35,25);a.set_yticks([.5,1,2,5,10,20],['0.5','1','2','5','10','20']);a.minorticks_off();a.set_xticks(x,[n for n,_ in K],rotation=20,ha='right',rotation_mode='anchor');[l.set_color(GRN) for l in a.get_xticklabels() if l.get_text()=='DTRA'];a.set_ylabel('MAE (bpm)');a.set_title('(a) Removed component',loc='left');a.grid(axis='y',color='#D5D9DF',lw=.7,zorder=0);a.legend(loc='lower center',bbox_to_anchor=(.5,1.14),ncols=4);a.set_xlim(-.5,len(K)-.5)
     for k,(key,t,x0,l) in enumerate((('sd','Prior deviation (bpm)',16,'b'),('tau','Evidence limit',.5,'c'),('lone','Lower rate limit (bpm)',110,'d'))):
         b=f.add_subplot(G[1,k]);v=np.array(FD['sens'][key])
-        for j,(n,c,m,ls) in enumerate((('exercise, first test',GRN,'o','-'),('Shiraz',BLU,'s','--'),('Bangalore and Naples',ORA,'^','-.'))): b.plot(v[:,0],v[:,j+1],color=c,marker=m,ls=ls,ms=5.5,lw=1.65,label=n);z=np.argmin(abs(v[:,0]-x0));b.plot(v[z,0],v[z,j+1],'o',ms=11,mfc='none',mec=RED,mew=1.5)
-        b.set_ylim(0,8);b.set_xlabel(t);b.set_title(f'({l})',loc='left')
+        for j,(n,c,m,ls) in enumerate((('exercise, development',GRN,'o','-'),('Shiraz',BLU,'s','--'),('Bangalore and Naples',ORA,'^','-.'))): b.plot(v[:,0],v[:,j+1],color=c,marker=m,ls=ls,ms=5.5,lw=1.65,label=n);z=np.argmin(abs(v[:,0]-x0));b.plot(v[z,0],v[z,j+1],'o',ms=11,mfc='none',mec=RED,mew=1.5)
+        b.set_ylim(-.3,5);b.set_yticks(range(6));b.set_xlabel(t);b.set_title(f'({l})',loc='left')
         if k: b.set_yticklabels([])
         else: b.set_ylabel('MAE (bpm)');h,la=b.get_legend_handles_labels()
     f.legend(h,la,loc='upper center',bbox_to_anchor=(.5,.01),ncols=3);save(f,'fig16')
+def unseen():
+    """Final test: maternal sound of pregnant women from an unseen recorder. Error per person and level, 43 women."""
+    d=mt.get('unseen_recorder_bangalore_naples',LV[1:]);return {'DTRA':d['Ours'],**{NAME[k]:d[k] for k in NAME if k in d}}
+def coverage(e,h,w,share):
+    """Mean error of the windows with the largest evidence."""
+    e,h=np.asarray(e,float),np.asarray(h,float);k=np.argsort(-h,kind='stable');return np.array([e[k[:int(round(q*len(e)))]].mean() for q in share])
+def fig17():
+    f,(a,b,c,d)=plt.subplots(1,4,figsize=(6.85,2.55),gridspec_kw=dict(wspace=.5));U=unseen();K=[('Autocorr.','v',':'),('Template s.','P','--'),('Known band','D',':'),('Selected band','s','--'),('DTRA','o','-')];X4=['+5','0','−5','−10']
+    for k,mk,ls in K:
+        m=U[k].mean(0)
+        if k=='DTRA': lo,hi=boot(U[k]);a.errorbar(range(4),m,yerr=[m-lo,hi-m],color=RED,marker=mk,ms=5.5,lw=1.85,capsize=2.5,elinewidth=1.2,label='proposed (DTRA)',zorder=9)
+        else: a.plot(range(4),m,color=COL[k],marker=mk,ls=ls,ms=5,lw=1.32,label={'Autocorr.':'autocorrelation','Template s.':'template subtraction','Known band':'folding, known band','Selected band':'folding, selected band'}[k])
+    a.set_xticks(range(4),X4);a.set_yscale('log');a.set_ylim(.1,30);a.set_yticks([.1,1,10],['0.1','1','10']);a.set_xlabel('Level (dB)');a.set_ylabel('MAE (bpm)');a.set_title('(a) Fetal rate',loc='left')
+    W=pd.read_csv(H+'/scores/unseen_recorder_windows.csv.gz',dtype={'level':str,'person':str,'donor':str});W['level']=W.level.replace({'5':'+5'});q=W[W.level.isin(['0','-5','-10'])&(W.group=='bangalore_naples')];im=b.hexbin(q.maternal_reference,q.maternal_track,gridsize=(18,16),extent=(60,130,60,130),cmap='turbo',mincnt=1,norm=matplotlib.colors.LogNorm(1,400),lw=.3,rasterized=True);b.plot([60,130],[60,130],color='white',lw=1.4,ls='--');b.set_xticks([70,100,130]);b.set_yticks([70,100,130]);b.set_xlim(60,130);b.set_ylim(60,130);b.set_xlabel('Annotation (bpm)');b.set_ylabel('Track (bpm)');b.set_title('(b) Maternal rate',loc='left');ok=((q.maternal_track-q.maternal_reference).abs()<=5).mean();print('maternal track within 5 bpm',ok)
+    S=np.linspace(1,.4,13);z=W[W.group=='bangalore_naples'];z=z[z.reference.notna()];c.plot(100*S,coverage((z.Ours-z.reference).abs().to_numpy(),z.evidence.to_numpy(),z.person,S),color=RED,marker='o',ms=4,lw=1.7,label='unseen recorder')
+    E=mt.D;x=pd.read_csv(H+'/scores/evidence_windows.csv.gz',dtype={'person':str})
+    for t,n,co,mk,ls in (('larger','known recorder','#1F4E9E','s','--'),('shiraz','Shiraz','#1B7F3A','^','-.'),('exercise','exercise','#B8860B','D',':')):
+        y=x[(x.test==t)&x.reference.notna()]
+        if len(y): c.plot(100*S,coverage((y.rate-y.reference).abs().to_numpy(),y.evidence.to_numpy(),y.person,S),color=co,marker=mk,ms=4,lw=1.4,ls=ls,label=n)
+    c.set_xlim(103,37);c.set_xticks([100,70,40]);c.set_ylim(0,None);c.tick_params(axis='x',pad=4);c.set_xlabel('Kept windows (%)');c.set_ylabel('MAE (bpm)');c.set_title('(c) Evidence',loc='left')
+    N=pd.read_csv(H+'/scores/network_comparison.csv');N=N[N.method.str.startswith('persons_')]
+    for t,n,co,mk,ls in (('persons_same','same recorder','#1F4E9E','s','--'),('persons_unseen','unseen recorder',RED,'o','-')): g=N[N.test==t];g=g.assign(n=g.method.str[8:].astype(int)).groupby('n').mae.mean();d.plot(range(len(g)),g.to_numpy(),color=co,marker=mk,ls=ls,ms=5.5,lw=1.7);print(t,g.round(2).to_dict())
+    d.set_xticks(range(len(g)),[str(v) if v<90 else 'all' for v in g.index]);d.set_ylim(0,5.4);d.set_xlabel('Women');d.set_ylabel('MAE (bpm)');d.set_title('(d) Training',loc='left')
+    h,l=a.get_legend_handles_labels();f.legend(h[::-1],l[::-1],loc='lower center',bbox_to_anchor=(.3,.97),ncols=2);h,l=c.get_legend_handles_labels();f.legend(h,l,loc='lower center',bbox_to_anchor=(.78,.97),ncols=2)
+    save(f,'fig17')
 if __name__=='__main__':
-    for n in range(4,17):
+    for n in range(4,18):
         if not WHICH or n in WHICH: globals()[f'fig{n}']()

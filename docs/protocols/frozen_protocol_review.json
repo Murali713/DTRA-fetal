@@ -1,0 +1,23 @@
+{
+ "written": "2026-12-27, before any score of this protocol was computed",
+ "purpose": "Extra tests asked for in the internal review of the paper",
+ "test_1_unseen_recorder": {
+  "question": "Does the method still work when the added maternal heart sound comes from a recorder and persons that no trained network has heard",
+  "stretches": "the same 136 stretches of 43 women (Bangalore, Naples) as in the larger test",
+  "donors": "EPHNOGRAM adults, one 90 s stretch per person, ECG rate 55 to 108 bpm in all nine windows, drawn with a fixed seed; two donors per stretch drawn with a fixed seed",
+  "levels_dB": [5, 0, -5, -10],
+  "networks": "the released ones (design13, five seeds); none was trained with EPHNOGRAM sound",
+  "primary": "mean absolute error per woman over the four levels, DTRA against folding with the band selected per recording; Wilcoxon signed rank, two sided",
+  "secondary": "DTRA against every other method, Holm corrected; maternal rate of the second track against the ECG of the donor"
+ },
+ "test_2_other_references": "the clean sound is read again by methods that do not fold (autocorrelation, cyclic repetition frequency, filter selection); a window counts when at least two of the three agree within 5 bpm; the reference is the mean of the agreeing values; all methods are scored again on these windows",
+ "test_3_adaptation_methods": {
+  "methods": "rate targets from the same teacher; self-training with pseudo rates of the label-trained networks (five networks agree within 5 bpm SD); correlation alignment (CORAL) and domain adversarial training (DANN) with Shiraz labels as source",
+  "same": "recordings, folds of persons, network body, mixtures, blocked bands, 1000 steps, seeds",
+  "weight": "CORAL and DANN are run with weights 0.1, 1 and 10; the weight with the lowest test error is reported, which favours these methods",
+  "comparison": "the same number of seeds on both sides"
+ },
+ "test_4_parts": "final design with one part removed, all five folds: maternal mixtures, blocked bands, maternal track, selected band (fixed 25 to 200 Hz teacher), second clock of the teacher, beat targets (rate targets instead)",
+ "test_5_persons_needed": "2, 5 and 10 persons of each new hospital in training, Shiraz sound unchanged",
+ "rule": "no setting of the method is changed after these scores; every result is reported, losses included"
+}

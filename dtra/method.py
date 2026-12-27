@@ -1,4 +1,4 @@
-"""Proposed method. M1: band gain; M3: dual-track network; M4: rate paths and owner decision; consensus with a label-trained rate.
+"""Proposed method. M1: band gain and band gate; M3: dual-track network; M4: rate paths and owner decision; consensus with a label-trained rate.
 The teacher (M2) and the training are in adaptation.py. Research code: the output is a rate estimate, not a diagnosis."""
 import os
 from fractions import Fraction
@@ -23,6 +23,9 @@ def band_gain(sounds):
         out.append([S[np.arange(len(S)),rh.vit(S[:,:,b]*20,rh.FG,3.)[0],b].mean() for b in range(10)])
     return np.mean(out,0)
 def kept_bands(gain): return [b for b in range(len(gain)) if gain[b]>=.5*np.max(gain)]
+def gate(Y,kept):
+    """Eq. (8): bands outside the kept set are closed at the input of the network."""
+    Y=np.array(Y,'f4');Y[:,np.setdiff1d(np.arange(Y.shape[1]),kept)]=0;return Y
 
 # M3 -----------------------------------------------------------------------
 class DualTrackNet(nn.Module):
@@ -57,20 +60,24 @@ def _path(S,s,n,lowest,sd=11.,weight=0.):
     g=(GRID>=lowest)&(GRID<211);G=GRID[g];p,_=rh.vit(S[:,g].astype(float),G,STEP,-.5*((G-PRIOR_MEAN)/sd)**2*weight);t=(np.arange(n//500)+.5)*500
     return np.interp(t,s+250,G[p]),np.interp(t,s+250,S[:,g][np.arange(len(p)),p])
 def owner_decision(rf,rm,hf,hm):
-    """Eq. (12): the maternal path is the fetal rate if the fetal track holds no rhythm and the maternal path is a clear rhythm of 110 bpm or more."""
+    """Eq. (13): the maternal path is the fetal rate if the fetal track holds no rhythm and the maternal path is a clear rhythm of 110 bpm or more."""
     return rm if np.median(hf)<TAU_F and np.median(hm)>=TAU_M and np.median(rm)>=R_MIN else rf
 def rates(T):
     """One rate per 10 s from the tracks T (frames x 6)."""
     n=len(T);s,F=_fold(T[:,:3]);M=_fold(T[:,3:])[1];rf,_=_path(F,s,n,90,PRIOR_SD,PRIOR_WEIGHT);_,hf=_path(F,s,n,84);rm,hm=_path(M,s,n,56);return owner_decision(rf,rm,hf,hm)
 def consensus(b,l,w=.7,tau=10.,s=3.):
-    """Eq. (13): rate b moved towards the label-trained rate l; the shift is bounded by 3.71 bpm."""
+    """Eq. (15): rate b moved towards the label-trained rate l; the shift is bounded by 3.71 bpm."""
     b,l=np.asarray(b,float),np.asarray(l,float);return b+(l-b)*w/(1+np.exp((np.abs(b-l)-tau)/s))
 
 class DTRA:
-    """estimate(x, fs) returns one fetal heart rate per 10 s. Networks: folder of trained weights or a list from adaptation.train."""
-    def __init__(self,networks='design13_four_hospitals',fold=9):
-        self.nets=networks if isinstance(networks,(list,tuple)) else load_networks(networks if os.path.isdir(networks) else os.path.join(WEIGHTS,networks),fold)
-    def estimate(self,x,fs): return rates(tracks(self.nets,rh.envelopes(prepare(x,fs))))
+    """estimate(x, fs) returns one fetal heart rate per 10 s. Networks: folder of trained weights or a list from adaptation.train.
+    bands: kept bands of the hospital (indices 0-9), from kept_bands(band_gain(unlabelled recordings)). Without this input, the
+    bands are selected from the recording itself."""
+    def __init__(self,networks='design18_four_hospitals',fold=9,bands=None):
+        self.nets=networks if isinstance(networks,(list,tuple)) else load_networks(networks if os.path.isdir(networks) else os.path.join(WEIGHTS,networks),fold);self.bands=bands
+    def tracks(self,x,fs):
+        x=prepare(x,fs);k=self.bands if self.bands is not None else kept_bands(band_gain([x]));return tracks(self.nets,gate(rh.envelopes(x),k))
+    def estimate(self,x,fs): return rates(self.tracks(x,fs))
 def prepare(x,fs):
     """First channel, 1 kHz, standardised."""
     x=np.asarray(x,float);x=x if x.ndim==1 else x[:,0]

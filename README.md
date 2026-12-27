@@ -6,7 +6,8 @@ abdominal sound with unknown microphones*.
 A passive microphone on the abdomen records the heart sounds of the fetus and of the mother. DTRA adapts to the microphone of a
 hospital with unlabelled recordings only. It selects the frequency bands in which a periodic rhythm predicts unseen sound,
 generates training targets with a signal model of two phase clocks, and trains a network that separates a fetal and a maternal
-track. An owner decision assigns the detected rhythm. The output is a rate estimate and not a diagnosis.
+track. The selected bands also form a gate at the input of the network. An owner decision assigns the detected rhythm. The
+output is a rate estimate and not a diagnosis.
 
 ## Installation
 
@@ -28,9 +29,9 @@ python -m pytest                     # unit tests, including a test of the separ
 from dtra import DTRA, consensus
 from dtra.adaptation import adapt
 
-rate = DTRA().estimate(x, fs)                          # networks of the article
+rate = DTRA().estimate(x, fs)                          # networks of the article, bands selected from the recording
 nets, bands = adapt(sounds, mothers)                   # new hospital: person -> recordings (1 kHz), mother -> recording
-rate = DTRA(nets).estimate(x, fs)
+rate = DTRA(nets, bands=bands).estimate(x, fs)         # band gate of the hospital
 final = consensus(rate, label_trained_rate)            # DTRA-L
 ```
 
@@ -49,12 +50,13 @@ hours on two processor cores and is described in `pipeline/README.md`.
 
 ```
 dtra/            rhythm.py      envelopes, rhythm score, phase clocks, rate path
-                 method.py      band gain, dual-track network, owner decision, consensus (DTRA, DTRA-L)
-                 adaptation.py  two-clock teacher, mixtures, training
+                 method.py      band gain and gate, dual-track network, owner decision, consensus (DTRA, DTRA-L)
+                 adaptation.py  two-clock teacher, mixtures with randomly filtered maternal sound, training
 experiments/     tables and figures of the paper
 pipeline/        scripts of the study: data preparation, compared methods, training, scoring
 weights/         trained networks, net_<seed>_<fold>.pt; fold 9 has no held-out persons
-                 label_trained/: CNN-BiLSTM and supervised variant, five seeds each
+                 design18_four_hospitals: final method; design18_with_exercise_sound: test with exact heartbeats
+                 label_trained: CNN-BiLSTM and supervised variant, five seeds each
 scores/          errors per person and estimates per window
 reference_results/   tables of the paper
 docs/            settings of the compared methods
@@ -71,10 +73,16 @@ output of these scripts on recordings of the study and are identical.
 * A tested person is never part of the training, neither as recorded person nor as mother. `pipeline/check_fairness.py` verifies
   this for every fold.
 * The settings of the compared methods were tuned on the same 55 development women as the settings of DTRA.
-* Results with exact heartbeats: three tests were performed. In the first two, the error of the networks without the owner
-  decision was higher than that of folding (12.10 against 9.87 bpm and 10.83 against 9.66 bpm). The owner decision was introduced
-  after the first test. All three tests are contained in `scores/`.
-* At Bangalore and Naples, the reference is the rate of the clean sound, since no simultaneous cardiotocography exists.
+* Development data: 55 women of Shiraz, 157 segments of exercise sound, and mixtures with the sound of 13 EPHNOGRAM adults. The
+  networks without the owner decision and without the band gate had a higher error than folding on parts of these data (12.10
+  against 9.87 bpm, 10.83 against 9.66 bpm and 4.04 against 3.08 bpm). The owner decision and the band gate were introduced for
+  this reason.
+* The hospital tests and the 78 test segments of the exercise sound were scored once before the band gate was introduced and
+  again with the final method. The scores of the first run are part of release v1.0.1.
+* The final test with the maternal sound of 61 pregnant women (CirCor) was specified in `docs/protocols/frozen_protocol_final18.json`
+  after all settings had been fixed and was scored once.
+* At Bangalore and Naples, the reference is the rate of the clean sound, since no simultaneous cardiotocography exists. A second
+  reference without folding gives the same order of the methods.
 
 | Compared method | Implementation |
 |---|---|
@@ -98,6 +106,7 @@ The recordings are not copied here. They are available from their providers:
 * Fetal PCG Database (Naples), PhysioNet, doi:10.13026/C2PD5B
 * Raw fetal PCG dataset, Mendeley Data, doi:10.17632/k5z7hf6vbb.1
 * EPHNOGRAM, PhysioNet, doi:10.13026/tjtq-5911
+* CirCor DigiScope Phonocardiogram Dataset, version 1.0.3, PhysioNet, doi:10.13026/tshs-mw03
 
 `scores/figure_data.pkl` and `scores/map_data.pkl` contain short processed excerpts of these recordings for the figures. They are
 subject to the licenses of the datasets.

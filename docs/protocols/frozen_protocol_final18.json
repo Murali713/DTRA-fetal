@@ -1,0 +1,20 @@
+{
+ "written": "2026-12-27, before any method was scored with the maternal sound of the CirCor dataset",
+ "reason": "The preceding version was scored with maternal sound of an unseen recorder (EPHNOGRAM, 13 adults, frozen_protocol_review.json, test 1). It had a higher error than folding in the selected band (4.04 against 3.08 bpm). The network used all bands in use, also those that module M1 rejects. These data were then used for development.",
+ "changes": {
+  "band gate": "bands outside the kept set of the hospital (gain below half of the largest) are set to zero in the input of the network, in use and in a part of the training crops (35 percent)",
+  "random maternal filter": "the maternal sound of the training mixtures passes a random smooth filter (six knots, 9 dB standard deviation, 80 percent of the mixtures) and a random change of tempo (0.8 to 1.3)",
+  "blocked bands": "35 percent of the crops; silent or filled with noise with equal probability",
+  "unchanged": "teacher targets, network body, loss, 1000 steps, five seeds, folds of persons, rate path, owner decision (0.5, 1, 110 bpm)"
+ },
+ "selection": "one seed on development data only; three training variants and two forms of the band gate (hard, weighted by the gain). Data: 13 EPHNOGRAM adults as added sound, two donors of the main test at -10 dB, 55 development women of Shiraz",
+ "final_test": {
+  "added sound": "pregnant women of the CirCor DigiScope dataset (digital stethoscope), one recording per woman with the longest gap-free annotation of at least 8 s: 61 women",
+  "stretches": "the same 136 stretches of 43 women; two donors per stretch, drawn with the seed string 'circor'; levels +5, 0, -5, -10 dB",
+  "primary": "mean absolute error per woman over the four levels, DTRA against folding with the band selected per recording, Wilcoxon signed rank test, two sided",
+  "secondary": "all other methods with Holm correction; maternal rate of the second track against the annotation; the 79 women of Shiraz with two donors each",
+  "scored": "once"
+ },
+ "other_tests": "All earlier tests are scored again with the final method. They are second looks and are described as such. The compared methods are unchanged, except for the supervised variant, which is trained again with the same mixtures, blocked bands and band gate as the final method.",
+ "rule": "no setting is changed after the final test; every result is reported"
+}

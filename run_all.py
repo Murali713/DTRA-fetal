@@ -3,5 +3,5 @@ import os,subprocess,sys
 H=os.path.dirname(os.path.abspath(__file__))
 for s in ('tables.py','figures_diagrams.py','figures_results.py'):
     print('==',s,flush=True);a=[os.path.join(H,'results','tables' if s=='tables.py' else 'figures')];os.makedirs(a[0],exist_ok=True)
-    if s=='figures_results.py': a+=[str(k) for k in range(4,17)]
+    if s=='figures_results.py': a+=[str(k) for k in range(4,18)]
     subprocess.run([sys.executable,os.path.join(H,'experiments',s),*a],check=True)
