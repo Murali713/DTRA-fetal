@@ -54,8 +54,10 @@ dtra/            rhythm.py      envelopes, rhythm score, phase clocks, rate path
 experiments/     tables and figures of the paper
 pipeline/        scripts of the study: data preparation, compared methods, training, scoring
 weights/         trained networks, net_<seed>_<fold>.pt; fold 9 has no held-out persons
+                 label_trained/: CNN-BiLSTM and supervised variant, five seeds each
 scores/          errors per person and estimates per window
 reference_results/   tables of the paper
+docs/            settings of the compared methods
 docs/protocols/  test plans with date, written before the scoring of each test
 tests/           unit tests
 ```
@@ -82,6 +84,8 @@ output of these scripts on recordings of the study and are identical.
 | Autocorrelation, template subtraction, NMF, NMF + HMM, folding, TS + CNN, supervised variant | own implementation |
 
 The published methods with own implementation were implemented for this work because no public code was found for them.
+
+**All settings of the compared methods are listed in [docs/compared_methods.md](docs/compared_methods.md).**
 
 The public benchmark (github.com/mulkr/standard-fpcg-evaluation, commit 57b8f7c, GPL-3.0) is not part of this repository.
 
