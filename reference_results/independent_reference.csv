@@ -1,0 +1,31 @@
+sound,method,persons,mean,reference better in,p
+maternal sound,Ours,42,1.55,,
+maternal sound,"Folding, band chosen per recording",42,3.98,40.0,1.1368683772161603e-11
+maternal sound,Template subtraction,42,4.21,41.0,1.3642420526593924e-12
+maternal sound,Autocorrelation,42,4.99,41.0,9.094947017729282e-13
+maternal sound,"Folding, told the band",42,5.52,42.0,4.547473508864641e-13
+maternal sound,Folding 25-200 Hz,42,4.93,41.0,7.685230229981244e-11
+maternal sound,Folding all bands,42,5.65,41.0,1.1368683772161603e-11
+maternal sound,Cyclic,42,5.54,42.0,4.547473508864641e-13
+maternal sound,NMF,42,6.29,41.0,1.3642420526593924e-12
+maternal sound,NMF+HMM,42,12.63,41.0,9.094947017729282e-13
+maternal sound,Filter selection (2024),42,21.84,42.0,4.547473508864641e-13
+maternal sound,Cyclic with validation (2023),42,24.29,42.0,4.547473508864641e-13
+maternal sound,CNN-BiLSTM,42,18.56,42.0,4.547473508864641e-13
+maternal sound,TS+CNN,42,17.74,42.0,4.547473508864641e-13
+maternal sound,Label-trained network,42,18.36,42.0,4.547473508864641e-13
+original,Ours,42,1.38,,
+original,"Folding, band chosen per recording",42,1.45,18.0,0.9111088680466222
+original,Template subtraction,42,3.34,39.0,6.366462912410498e-12
+original,Autocorrelation,42,1.35,14.0,0.07356559387244488
+original,"Folding, told the band",42,1.43,18.0,0.7115219096048511
+original,Folding 25-200 Hz,42,1.7,19.0,0.48532830609369515
+original,Folding all bands,42,1.77,19.0,0.5452685615272088
+original,Cyclic,42,1.47,31.0,0.02760080871757964
+original,NMF,42,4.31,41.0,1.3642420526593924e-12
+original,NMF+HMM,42,1.49,29.0,0.19998037067443875
+original,Filter selection (2024),42,3.27,16.0,0.4570661599559571
+original,Cyclic with validation (2023),42,5.09,26.0,0.021020212092935253
+original,CNN-BiLSTM,42,16.87,42.0,4.547473508864641e-13
+original,TS+CNN,42,15.93,42.0,4.547473508864641e-13
+original,Label-trained network,42,14.28,42.0,4.547473508864641e-13

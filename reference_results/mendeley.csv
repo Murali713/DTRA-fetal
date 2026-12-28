@@ -1,0 +1,6 @@
+method,persons,mean,p
+Ours,8,7.15,
+Folding 200-450 Hz,8,6.96,0.84375
+TS+CNN,8,7.08,0.96875
+CNN-BiLSTM,8,7.63,0.640625
+Mean rate of the hospital,8,4.59,0.1484375

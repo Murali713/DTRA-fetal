@@ -24,6 +24,17 @@ def exact(n,lo=0,hi=999):
         if W[m].isna().all(): continue
         e=(W[m].fillna(139.)-W.true_rate).abs();g=e.groupby([W.person,W.piece,W.level,W.donor]).mean().groupby(['person','piece','level']).mean().groupby(['person','level']).mean().unstack('level');o[m]=g[LV].to_numpy()
     return o
+def independent():
+    """Reference from three methods without folding (Bangalore and Naples): mean over persons under added maternal sound and on the original sound, test against DTRA."""
+    W=pd.read_csv(H+'/scores/independent_reference_windows.csv.gz',dtype={'level':str,'donor':str});W=W[W.independent_reference.notna()];W=W.assign(donor=W.donor.fillna(''));M=list(W.columns[7:]);r=[]
+    for n,g in (('maternal sound',W[W.level!='orig']),('original',W[W.level=='orig'])):
+        e=g[M].fillna(139.).sub(g.independent_reference,axis=0).abs().groupby([g.person,g.segment,g.level,g.donor]).mean().groupby(['person','segment','level']).mean().groupby(['person','level']).mean().groupby('person').mean()
+        for m in M: r.append([n,m,len(e),round(e[m].mean(),2),int((e.Ours<e[m]).sum()) if m!='Ours' else np.nan,wilcoxon(e.Ours,e[m]).pvalue if m!='Ours' else np.nan])
+    return pd.DataFrame(r,columns=['sound','method','persons','mean','reference better in','p'])
+def mendeley():
+    """One Doppler value per recording, 20 recordings of eight women: mean over women, test against DTRA."""
+    W=pd.read_csv(H+'/scores/mendeley_recordings.csv');M=list(W.columns[3:]);e=W[M].sub(W.doppler,axis=0).abs().groupby(W.person).mean()
+    return pd.DataFrame([[m,len(e),round(e[m].mean(),2),wilcoxon(e.Ours,e[m]).pvalue if m!='Ours' else np.nan] for m in M],columns=['method','persons','mean','p'])
 def networks():
     """Adaptation methods, ablations and number of persons, one seed for every variant: mean over persons and the test against the full method with the same seed."""
     N=pd.read_csv(H+'/scores/network_comparison.csv');r=[]
@@ -45,6 +56,7 @@ def main():
     T['exact_test3_110_up']=table(exact(3,110),'Ours',sk);T['exact_test3_below_110']=table(exact(3,0,110),'Ours',sk)
     T['published']=pd.DataFrame({h:{m:v.mean().round(2) for m,v in get('published_'+h).items()} for h in('shiraz','bangalore','naples')}).rename_axis('method').reset_index()
     if os.path.exists(H+'/scores/network_comparison.csv'): T['adaptation_and_ablation']=networks()
+    T['independent_reference']=independent();T['mendeley']=mendeley()
     for k,t in T.items(): t.to_csv(f'{OUT}/{k}.csv',index=False);print('\n==',k);print(t.to_string(index=False))
     for k,A in(('shiraz_levels',get('shiraz_levels')),('bangalore_naples_larger_test',{m:v for m,v in get('bangalore_naples_larger_test').items() if m!='Ours, fetal track'}),('exact_test3_110_up',{m:v for m,v in exact(3,110).items() if m not in sk})):
         r,cd,p=nemenyi(A);r.to_csv(f'{OUT}/ranks_{k}.csv',index=False);print('\n== ranks',k,'critical difference',round(cd,2),'Friedman p',p);print(r.round(2).to_string(index=False))

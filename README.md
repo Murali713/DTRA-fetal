@@ -57,7 +57,8 @@ pipeline/        scripts of the study: data preparation, compared methods, train
 weights/         trained networks, net_<seed>_<fold>.pt; fold 9 has no held-out persons
                  design18_four_hospitals: final method; design18_with_exercise_sound: test with exact heartbeats
                  label_trained: CNN-BiLSTM and supervised variant, five seeds each
-scores/          errors per person and estimates per window
+scores/          errors per person and estimates per window, including the second reference without folding and the
+                 Mendeley recordings
 reference_results/   tables of the paper
 docs/            settings of the compared methods
 docs/protocols/  test plans with date, written before the scoring of each test
@@ -81,8 +82,8 @@ output of these scripts on recordings of the study and are identical.
   again with the final method. The scores of the first run are part of release v1.0.1.
 * The final test with the maternal sound of 61 pregnant women (CirCor) was specified in `docs/protocols/frozen_protocol_final18.json`
   after all settings had been fixed and was scored once.
-* At Bangalore and Naples, the reference is the rate of the clean sound, since no simultaneous cardiotocography exists. A second
-  reference without folding gives the same order of the methods.
+* At Bangalore and Naples, the reference is the rate of the clean sound, since no simultaneous cardiotocography exists. With a
+  second reference without folding, DTRA also has the lowest error under added maternal sound (`independent_reference.csv`).
 
 | Compared method | Implementation |
 |---|---|
